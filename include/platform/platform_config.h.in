@@ -13,4 +13,7 @@
 #define MCU_NUM_TIMERS @NUM_TIMERS@
 #define MCU_NUM_PIO @NUM_PIO@
 
+#define MCU_MEM_SIZE @MEM_SIZE@
+#define MCU_FLASH_SIZE @FLASH_SIZE@
+
 #endif

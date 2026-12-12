@@ -41,6 +41,13 @@ if (NOT TARGET mcu-platform-rp2040)
     set(NUM_TIMERS 4)
     set(NUM_PIO 2)
 
+    if (NOT DEFINED MEM_SIZE)
+        set(MEM_SIZE 270336)
+    endif()
+    if (NOT DEFINED FLASH_SIZE)
+        set(FLASH_SIZE 2097152)
+    endif()
+
     configure_file(
         "${CMAKE_CURRENT_SOURCE_DIR}/../../include/platform/platform_config.h.in"
         "${PROJECT_BINARY_DIR}/generated/platform/platform_config.h"
