@@ -62,7 +62,7 @@ bool mcu_queue_try_pop(mcu_queue_t* queue, void* item)
     return true;
 }
 
-size_t mcu_queue_count(mcu_queue_t* queue)
+size_t mcu_queue_count(const mcu_queue_t* queue)
 {
     if (!queue || !queue->initialized)
         return 0;
@@ -70,12 +70,12 @@ size_t mcu_queue_count(mcu_queue_t* queue)
     return queue->count;
 }
 
-bool mcu_queue_is_empty(mcu_queue_t* queue)
+bool mcu_queue_is_empty(const mcu_queue_t* queue)
 {
     return mcu_queue_count(queue) == 0;
 }
 
-bool mcu_queue_is_full(mcu_queue_t* queue)
+bool mcu_queue_is_full(const mcu_queue_t* queue)
 {
     if (!queue || !queue->initialized)
         return false;

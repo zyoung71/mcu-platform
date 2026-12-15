@@ -94,31 +94,31 @@ bool mcu_protected_queue_try_pop(mcu_protected_queue_t* queue, void* item)
     return true;
 }
 
-size_t mcu_protected_queue_count(mcu_protected_queue_t* queue)
+size_t mcu_protected_queue_count(const mcu_protected_queue_t* queue)
 {
     if (!queue || !queue->initialized)
         return 0;
 
-    critical_section_enter_blocking(&queue->lock);
+    critical_section_enter_blocking((critical_section_t*)&queue->lock);
     size_t c = queue->count;
-    critical_section_exit(&queue->lock);
+    critical_section_exit((critical_section_t*)&queue->lock);
 
     return c;
 }
 
-bool mcu_protected_queue_is_empty(mcu_protected_queue_t* queue)
+bool mcu_protected_queue_is_empty(const mcu_protected_queue_t* queue)
 {
     return mcu_protected_queue_count(queue) == 0;
 }
 
-bool mcu_protected_queue_is_full(mcu_protected_queue_t* queue)
+bool mcu_protected_queue_is_full(const mcu_protected_queue_t* queue)
 {
     if (!queue || !queue->initialized)
         return false;
 
-    critical_section_enter_blocking(&queue->lock);
+    critical_section_enter_blocking((critical_section_t*)&queue->lock);
     bool full = queue->count == queue->capacity;
-    critical_section_exit(&queue->lock);
+    critical_section_exit((critical_section_t*)&queue->lock);
 
     return full;
 }

@@ -33,14 +33,14 @@ bool mcu_queue_try_push(mcu_queue_t* queue, const void* item);
 bool mcu_protected_queue_try_pop(mcu_protected_queue_t* queue, void* item);
 bool mcu_queue_try_pop(mcu_queue_t* queue, void* item);
 
-size_t mcu_protected_queue_count(mcu_protected_queue_t* queue);
-size_t mcu_queue_count(mcu_queue_t* queue);
+size_t mcu_protected_queue_count(const mcu_protected_queue_t* queue);
+size_t mcu_queue_count(const mcu_queue_t* queue);
 
-bool mcu_protected_queue_is_empty(mcu_protected_queue_t* queue);
-bool mcu_queue_is_empty(mcu_queue_t* queue);
+bool mcu_protected_queue_is_empty(const mcu_protected_queue_t* queue);
+bool mcu_queue_is_empty(const mcu_queue_t* queue);
 
-bool mcu_protected_queue_is_full(mcu_protected_queue_t* queue);
-bool mcu_queue_is_full(mcu_queue_t* queue);
+bool mcu_protected_queue_is_full(const mcu_protected_queue_t* queue);
+bool mcu_queue_is_full(const mcu_queue_t* queue);
 
 void mcu_protected_queue_reset(mcu_protected_queue_t* queue);
 void mcu_queue_reset(mcu_queue_t* queue);
